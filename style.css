@@ -161,3 +161,20 @@ img{max-width:100%;height:auto}
     .pill{ border:1px solid #e9edf5; border-radius:999px; padding:.25rem .6rem; background:#fff; }
     .table-dashboard td,.table-dashboard th{ vertical-align:middle; }
     .sidebar-sticky{ position:sticky; top:84px; }
+
+    .carousel-item img {
+  height: 100vh;              /* Höhe wie Bildschirm */
+  object-fit: cover;          /* Zuschneiden statt verzerren */
+}
+
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 100vh;             /* kleinere Höhe auf Tablets */
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-item img {
+    height: 100vh;             /* noch kleinere Höhe auf Handys */
+  }
+}

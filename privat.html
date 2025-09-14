@@ -1,0 +1,495 @@
+import React, { useEffect, useMemo, useState } from "react";
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة المستخدم – أكاديمية اللغة</title>
+  <meta name="description" content="لوحة المستخدم: المواعيد القادمة، تقدّم التعلم، الدروس، المدفوعات، والإعدادات."/>
+
+  <!-- Bootstrap RTL & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <!-- Tajawal font (اختياري) -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Site CSS (الملف الموحّد الذي جهّزناه) -->
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">تجاوز إلى المحتوى</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-glass" aria-label="شريط التنقل">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html#home">
+        <img src="image/english-academy2.jpg" alt="شعار الأكاديمية" loading="lazy" width="44" height="44"/>
+        <span class="fw-bold">أكاديمية اللغة</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="فتح القائمة">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html#home">الصفحة الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="price.html">العروض</a></li>
+          <li class="nav-item"><a class="nav-link" href="mnhg.html">المنهج</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">تواصل</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="privat.html">حسابي</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a class="btn btn-light" href="contact.html">الدعم</a>
+          <a href="privat.html"><button id="logoutBtn" class="btn btn-outline-light">مسجل</button></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="section section-light" style="padding-top:7rem">
+    <div class="container">
+      <!-- عنوان ترحيبي -->
+      <div class="mb-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div>
+          <h1 class="section-title mb-1">مرحبًا، <span id="uName" class="brand-gradient-text">المستخدم</span> 👋</h1>
+          <div class="text-muted">لوحة تحكمك – تابع تقدّمك ونظّم مواعيدك.</div>
+        </div>
+        <div class="pill"><i class="fa fa-clock-o ms-1"></i> توقيتك المحلي: <span id="localTime">--:--</span></div>
+      </div>
+
+      <div class="row g-4">
+        <!-- الشريط الجانبي -->
+        <aside class="col-lg-3">
+          <div class="sidebar-sticky">
+            <div class="feature-card mb-3 text-center">
+              <div class="d-flex align-items-center justify-content-center gap-3">
+                <div class="avatar" id="avatar">أ</div>
+                <div class="text-start">
+                  <div class="fw-bold" id="profileName">اسم المستخدم</div>
+                  <div class="small text-muted" id="profileEmail">you@email.com</div>
+                </div>
+              </div>
+              <hr>
+              <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <span class="badge-soft">المستوى: <strong id="level">B1</strong></span>
+                <span class="badge-soft">الخطة: <strong id="plan">احترافي</strong></span>
+              </div>
+              <div class="d-grid gap-2 mt-3">
+                <a href="#settings" class="btn btn-outline-primary"><i class="fa fa-pencil ms-2"></i> تعديل الملف</a>
+                <a href="#book" class="btn btn-primary"><i class="fa fa-calendar ms-2"></i> حجز موعد</a>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <h6 class="fw-bold mb-3">روابط سريعة</h6>
+              <div class="list-group">
+                <a class="list-group-item list-group-item-action" href="#tabs-classes"><i class="fa fa-book ms-2"></i> دروسي</a>
+                <a class="list-group-item list-group-item-action" href="#tabs-slots"><i class="fa fa-calendar-check-o ms-2"></i> مواعيدي</a>
+                <a class="list-group-item list-group-item-action" href="#tabs-billing"><i class="fa fa-credit-card ms-2"></i> المدفوعات</a>
+                <a class="list-group-item list-group-item-action" href="#tabs-notifs"><i class="fa fa-bell ms-2"></i> الإشعارات</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <section class="col-lg-9">
+          <!-- إحصاءات سريعة -->
+          <div class="row g-3 mb-2">
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="text-muted small">نسبة التقدّم</div>
+                <div class="num" id="progressNum">72%</div>
+                <div class="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100">
+                  <div id="progressBar" class="progress-bar" style="width:72%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="text-muted small">ساعات التعلّم</div>
+                <div class="num" id="hours">36</div>
+                <div class="text-muted small">هذا الشهر</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="text-muted small">سلسلة الأيام (Streak)</div>
+                <div class="num" id="streak">5 🔥</div>
+                <div class="text-muted small">أكمل جلسة اليوم للمحافظة عليها</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- الموعد القادم -->
+          <div class="feature-card mb-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div>
+                <h5 class="fw-bold mb-1"><i class="fa fa-video-camera ms-2 text-warning"></i> موعدك القادم</h5>
+                <div class="text-muted">مع <strong id="nextTeacher">أ. سارة الحربي</strong> – <span id="nextDate">الإثنين 20:00</span></div>
+              </div>
+              <div class="d-flex gap-2">
+                <a id="joinBtn" class="btn btn-success" target="_blank" rel="noopener"><i class="fa fa-play ms-2"></i> ادخل اللقاء</a>
+                <button class="btn btn-outline-secondary" id="copyLink"><i class="fa fa-link ms-2"></i> نسخ الرابط</button>
+                <button class="btn btn-outline-primary" id="dlIcs"><i class="fa fa-calendar ms-2"></i> تنزيل .ICS</button>
+                <a class="btn btn-outline-primary" id="gcal" target="_blank" rel="noopener"><i class="fa fa-google ms-2"></i> Google Calendar</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- تبويبات المحتوى -->
+          <div class="feature-card">
+            <ul class="nav nav-pills gap-2 mb-3" id="dashTabs" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabs-slots" type="button" role="tab">مواعيدي</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabs-classes" type="button" role="tab">دروسي</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabs-billing" type="button" role="tab">المدفوعات</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabs-notifs" type="button" role="tab">الإشعارات</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabs-settings" type="button" role="tab" id="settings">الإعدادات</button></li>
+            </ul>
+            <div class="tab-content">
+              <!-- مواعيدي -->
+              <div class="tab-pane fade show active" id="tabs-slots" role="tabpanel">
+                <div class="table-responsive">
+                  <table class="table table-dashboard align-middle mb-0">
+                    <thead><tr><th>التاريخ</th><th>الوقت</th><th>المعلم</th><th>الرابط</th><th class="text-center">إجراء</th></tr></thead>
+                    <tbody id="tblBookings"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- دروسي -->
+              <div class="tab-pane fade" id="tabs-classes" role="tabpanel">
+                <div class="row g-3" id="classGrid"></div>
+              </div>
+
+              <!-- المدفوعات -->
+              <div class="tab-pane fade" id="tabs-billing" role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-lg-7">
+                    <div class="pay-card h-100">
+                      <h6 class="fw-bold mb-3">فواتيري</h6>
+                      <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                          <thead><tr><th>#</th><th>الوصف</th><th>التاريخ</th><th>المبلغ</th><th>الحالة</th><th></th></tr></thead>
+                          <tbody id="tblInvoices"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-5">
+                    <div class="pay-card h-100">
+                      <h6 class="fw-bold mb-2">إرفاق إيصال تحويل</h6>
+                      <p class="text-muted small">إن دفعت عبر الحوالة البنكية، ارفع الإيصال للتحقق السريع.</p>
+                      <input type="file" class="form-control mb-2" accept="image/*,application/pdf" />
+                      <button class="btn btn-primary w-100"><i class="fa fa-upload ms-2"></i> رفع الإيصال</button>
+                      <hr>
+                      <a class="btn btn-outline-primary w-100" href="checkout.html"><i class="fa fa-credit-card ms-2"></i> ادفع ببطاقة الآن</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- الإشعارات -->
+              <div class="tab-pane fade" id="tabs-notifs" role="tabpanel">
+                <ul id="notifList" class="list-group"></ul>
+              </div>
+
+              <!-- الإعدادات -->
+              <div class="tab-pane fade" id="tabs-settings" role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="feature-card h-100">
+                      <h6 class="fw-bold mb-3">الملف الشخصي</h6>
+                      <div class="mb-2"><label class="form-label">الاسم الكامل</label><input id="inpName" class="form-control"/></div>
+                      <div class="mb-2"><label class="form-label">البريد الإلكتروني</label><input id="inpEmail" type="email" class="form-control"/></div>
+                      <div class="mb-3"><label class="form-label">المنطقة الزمنية</label><input id="inpTZ" class="form-control" disabled/></div>
+                      <button id="saveProfile" class="btn btn-primary"><i class="fa fa-save ms-2"></i> حفظ</button>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="feature-card h-100">
+                      <h6 class="fw-bold mb-3">الأمان</h6>
+                      <div class="mb-2"><label class="form-label">كلمة المرور الحالية</label><input type="password" class="form-control"/></div>
+                      <div class="mb-2"><label class="form-label">كلمة المرور الجديدة</label><input type="password" class="form-control"/></div>
+                      <div class="mb-3"><label class="form-label">تأكيد كلمة المرور</label><input type="password" class="form-control"/></div>
+                      <button class="btn btn-outline-primary"><i class="fa fa-lock ms-2"></i> تحديث كلمة المرور</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer pt-5 pb-4" role="contentinfo">
+    <div class="container text-center text-md-start">
+      <div class="row gy-4">
+        <div class="col-md-3 col-lg-3 col-xl-3">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">عن الأكاديمية</h5>
+          <p>نقدّم دورات لغة إنجليزية عالية الجودة مع معلمين معتمدين لنمو مهاراتك في المحادثة والكتابة والفهم.</p>
+        </div>
+        <div class="col-md-2 col-lg-2 col-xl-2">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">الدورات</h5>
+          <p class="mb-2"><a href="courses-beginner.html">مبتدئين</a></p>
+          <p class="mb-2"><a href="courses-intermediate.html">متوسط</a></p>
+          <p class="mb-2"><a href="courses-advanced.html">متقدم</a></p>
+          <p class="mb-0"><a href="courses-conversation.html">محادثة</a></p>
+        </div>
+        <div class="col-md-3 col-lg-2 col-xl-2">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">روابط سريعة</h5>
+          <p class="mb-2"><a href="index.html#home">الصفحة الرئيسية</a></p>
+          <p class="mb-2"><a href="teachers.html">المعلمين</a></p>
+          <p class="mb-2"><a href="about.html">عنّا</a></p>
+          <p class="mb-0"><a href="contact.html">تواصل معنا</a></p>
+        </div>
+        <div class="col-md-4 col-lg-3 col-xl-3">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">تواصل معنا</h5>
+          <p class="mb-2"><i class="fa fa-home ms-2" aria-hidden="true"></i> الرياض، المملكة العربية السعودية</p>
+          <p class="mb-2"><i class="fa fa-envelope ms-2" aria-hidden="true"></i> <a href="mailto:info@academy.com">info@academy.com</a></p>
+          <p class="mb-2"><i class="fa fa-phone ms-2" aria-hidden="true"></i> <a href="tel:+966555123456">+966 555 123456</a></p>
+          <p class="mb-0"><i class="fa fa-print ms-2" aria-hidden="true"></i> +966 555 654321</p>
+        </div>
+      </div>
+      <hr class="my-4 divider" />
+      <div class="row align-items-center">
+        <div class="col-md-7 col-lg-8 mb-3 mb-md-0">
+          <p class="mb-0">© <span id="year"></span> جميع الحقوق محفوظة | <strong class="text-warning">أكاديمية اللغة</strong></p>
+        </div>
+        <div class="col-md-5 col-lg-4">
+          <div class="social d-flex gap-3 justify-content-center justify-content-md-end">
+            <a href="#" aria-label="Facebook" rel="noopener"><i class="fa fa-facebook-official fa-2x"></i></a>
+            <a href="#" aria-label="Instagram" rel="noopener"><i class="fa fa-instagram fa-2x"></i></a>
+            <a href="https://wa.me/491629154830" aria-label="WhatsApp" rel="noopener"><i class="fa fa-whatsapp fa-2x"></i></a>
+            <a href="#" aria-label="Snapchat" rel="noopener"><i class="fa fa-snapchat fa-2x"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast للإشعارات اللحظية -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+    <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <i class="fa fa-bell text-warning ms-2"></i>
+        <strong class="me-auto">إشعار</strong>
+        <small>الآن</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="إغلاق"></button>
+      </div>
+      <div class="toast-body" id="toastBody">تم النسخ.</div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button id="toTopBtn" class="btn btn-primary rounded-pill shadow"><i class="fa fa-arrow-up" aria-hidden="true"></i><span class="visually-hidden">العودة للأعلى</span></button>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // سنة ديناميكية
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // زر لأعلى الصفحة
+    (function(){
+      const btn=document.getElementById('toTopBtn');
+      window.addEventListener('scroll',()=>{ btn.style.display=(window.scrollY>400)?'inline-flex':'none'; });
+      btn.addEventListener('click',()=> window.scrollTo({top:0,behavior:'smooth'}));
+    })();
+
+    // بيانات تجريبية للمستخدم/الحجز
+    const user = {
+      name: localStorage.getItem('userName') || 'محمد',
+      email: localStorage.getItem('userEmail') || 'user@example.com',
+      level: localStorage.getItem('userLevel') || 'B1',
+      plan: localStorage.getItem('userPlan') || 'احترافي'
+    };
+
+    const next = {
+      teacher:'أ. سارة الحربي',
+      startISO: new Date(Date.now()+ 86400000).toISOString(), // غدًا
+      endISO: new Date(Date.now()+ 86400000 + 45*60000).toISOString(),
+      meetLink: `https://meet.jit.si/trial-${Date.now().toString(36)}`
+    };
+
+    // تعبئة الملف الشخصي
+    (function(){
+      const uName = document.getElementById('uName');
+      const pName = document.getElementById('profileName');
+      const pEmail= document.getElementById('profileEmail');
+      const avatar= document.getElementById('avatar');
+      const level = document.getElementById('level');
+      const plan  = document.getElementById('plan');
+      uName.textContent = user.name; pName.textContent=user.name; pEmail.textContent=user.email; level.textContent=user.level; plan.textContent=user.plan;
+      avatar.textContent = (user.name||'?').trim().charAt(0);
+    })();
+
+    // الوقت المحلي في الشريط العلوي
+    (function(){
+      const el = document.getElementById('localTime');
+      const intl = new Intl.DateTimeFormat(undefined,{dateStyle:'medium', timeStyle:'short'});
+      const tick = ()=> el.textContent = intl.format(new Date());
+      tick(); setInterval(tick, 1000*30);
+    })();
+
+    // الموعد القادم + أزرار
+    (function(){
+      const join = document.getElementById('joinBtn');
+      const copy = document.getElementById('copyLink');
+      const gcal = document.getElementById('gcal');
+      const dl   = document.getElementById('dlIcs');
+      document.getElementById('nextTeacher').textContent = next.teacher;
+      document.getElementById('nextDate').textContent    = toLocalHuman(next.startISO) + ' (' + durationMin(next.startISO, next.endISO) + ' دقيقة)';
+      join.href = next.meetLink;
+      gcal.href = googleCalendarUrl({ title:`محاضرة تجريبية – ${next.teacher}`, details:`رابط اللقاء: ${next.meetLink}`, location: next.meetLink, startISO: next.startISO, endISO: next.endISO });
+
+      copy.addEventListener('click', async ()=>{
+        await navigator.clipboard.writeText(next.meetLink);
+        showToast('تم نسخ رابط اللقاء');
+      });
+      dl.addEventListener('click', ()=>{
+        const ics = buildICS({ startISO: next.startISO, endISO: next.endISO, summary:`محاضرة تجريبية – ${next.teacher}`, description:`رابط اللقاء: ${next.meetLink}`, location: next.meetLink, attendees:[user.email] });
+        downloadFile('trial-next.ics', ics, 'text/calendar');
+      });
+    })();
+
+    // جدول المواعيد والدروس والفواتير والإشعارات (بيانات تجريبية)
+    (function(){
+      const bookings = [
+        { date:addDays(1), from:'20:00', to:'20:45', teacher:'أ. سارة', link: next.meetLink },
+        { date:addDays(3), from:'18:00', to:'18:30', teacher:'د. أحمد', link:'https://meet.jit.si/demo-abc' },
+        { date:addDays(-2), from:'19:00', to:'19:30', teacher:'أ. ليان', link:'https://meet.jit.si/demo-xyz', past:true },
+      ];
+      const tbody = document.getElementById('tblBookings');
+      tbody.innerHTML = bookings.map((b,i)=> `
+        <tr class="${b.past?'text-muted':''}">
+          <td>${fmtDate(b.date)}</td>
+          <td>${b.from} – ${b.to}</td>
+          <td>${b.teacher}</td>
+          <td><a href="${b.link}" target="_blank" rel="noopener">الرابط</a></td>
+          <td class="text-center">
+            ${b.past? '<span class="badge bg-secondary">منتهي</span>': `
+            <div class="btn-group">
+              <a class="btn btn-sm btn-success" href="${b.link}" target="_blank"><i class="fa fa-play ms-1"></i> دخول</a>
+              <button class="btn btn-sm btn-outline-secondary" onclick="copyText('${b.link}')"><i class="fa fa-copy ms-1"></i></button>
+            </div>`}
+          </td>
+        </tr>`).join('');
+
+      const classes = [
+        { title:'محادثة B1 – الوحدة 4', progress:70 },
+        { title:'الكتابة الأكاديمية', progress:40 },
+        { title:'التحضير لـ IELTS', progress:15 },
+      ];
+      const grid = document.getElementById('classGrid');
+      grid.innerHTML = classes.map(c=> `
+        <div class="col-md-6 col-xl-4">
+          <div class="feature-card h-100">
+            <div class="fw-bold mb-1">${c.title}</div>
+            <div class="progress mb-2"><div class="progress-bar" style="width:${c.progress}%"></div></div>
+            <div class="d-flex justify-content-between small text-muted">
+              <span>${c.progress}%</span>
+              <a class="text-decoration-none" href="#"><i class="fa fa-arrow-left ms-1"></i> متابعة الدرس</a>
+            </div>
+          </div>
+        </div>`).join('');
+
+      const invoices = [
+        { id:'#1024', desc:'اشتراك شهري (احترافي)', date:fmtDate(addDays(-10)), amount:'199 SAR', status:'مدفوع' },
+        { id:'#1023', desc:'جلسة خاصة 1:1', date:fmtDate(addDays(-25)), amount:'75 SAR', status:'غير مدفوع' },
+      ];
+      const tbodyInv = document.getElementById('tblInvoices');
+      tbodyInv.innerHTML = invoices.map(inv=> `
+        <tr>
+          <td>${inv.id}</td>
+          <td>${inv.desc}</td>
+          <td>${inv.date}</td>
+          <td>${inv.amount}</td>
+          <td>${inv.status==='مدفوع' ? '<span class="badge bg-success">مدفوع</span>' : '<span class="badge bg-warning text-dark">غير مدفوع</span>'}</td>
+          <td>${inv.status==='مدفوع' ? '' : '<a class="btn btn-sm btn-primary" href="checkout.html">ادفع</a>'}</td>
+        </tr>`).join('');
+
+      const notifs = [
+        'تم تأكيد موعدك يوم الغد الساعة 20:00.',
+        'تهانينا! أنهيت 70% من مسار B1.',
+        'فاتورة جديدة متوفرة للدفع (#1023).'
+      ];
+      const notifList = document.getElementById('notifList');
+      notifList.innerHTML = notifs.map(n=> `<li class="list-group-item d-flex align-items-center"><i class="fa fa-bell-o ms-2 text-warning"></i>${n}</li>`).join('');
+    })();
+
+    // حفظ الإعدادات البسيط محليًا
+    (function(){
+      document.getElementById('inpName').value = user.name;
+      document.getElementById('inpEmail').value = user.email;
+      document.getElementById('inpTZ').value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      document.getElementById('saveProfile').addEventListener('click', ()=>{
+        localStorage.setItem('userName', document.getElementById('inpName').value);
+        localStorage.setItem('userEmail', document.getElementById('inpEmail').value);
+        showToast('تم حفظ التغييرات');
+        setTimeout(()=> location.reload(), 700);
+      });
+    })();
+
+    // تسجيل خروج (تجريبي)
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.clear();
+      location.href = 'login.html';
+    });
+
+    // ===== أدوات مساعدة =====
+    function toLocalHuman(iso){
+      const d = new Date(iso);
+      return d.toLocaleString(undefined,{ weekday:'long', hour:'2-digit', minute:'2-digit' });
+    }
+    function durationMin(a,b){ return Math.round((new Date(b)-new Date(a))/60000); }
+    function addDays(n){ const d=new Date(); d.setDate(d.getDate()+n); return d; }
+    function fmtDate(d){ return d.toLocaleDateString(undefined,{ year:'numeric', month:'short', day:'numeric' }); }
+
+    function googleCalendarUrl({ title, details, location, startISO, endISO }){
+      const enc = encodeURIComponent;
+      const start = toCalDate(startISO); const end = toCalDate(endISO);
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(title)}&dates=${start}/${end}&details=${enc(details)}&location=${enc(location)}`;
+    }
+    function toCalDate(iso){
+      const d = new Date(iso);
+      const pad = n=> String(n).padStart(2,'0');
+      return `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+    }
+    function buildICS({ startISO, endISO, summary, description, location, attendees=[] }){
+      const lines = [
+        'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Language Academy//Dashboard//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+        `UID:dash-${Date.now()}@academy.com`,
+        `DTSTAMP:${toCalDate(new Date().toISOString())}`,
+        `DTSTART:${toCalDate(startISO)}`,
+        `DTEND:${toCalDate(endISO)}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${description}`,
+        `LOCATION:${location||'Online'}`,
+        ...attendees.map(a=>`ATTENDEE:MAILTO:${a}`),
+        'END:VEVENT','END:VCALENDAR'
+      ];
+      return lines.join('\r\n');
+    }
+    function downloadFile(filename, content, mime){
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
+    }
+    async function copyText(text){ await navigator.clipboard.writeText(text); showToast('تم نسخ الرابط'); }
+
+    function showToast(msg){
+      const el = document.getElementById('liveToast');
+      document.getElementById('toastBody').textContent = msg;
+      const toast = bootstrap.Toast.getOrCreateInstance(el, { delay: 2000 });
+      toast.show();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!-- =========================
+FILE 3: pricing.html  (التسعير + مقارنة خطط)
+انسخ هذا القسم لملف مستقل باسم pricing.html
+========================= -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>أكاديمية اللغة – التسعير</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <img src="image/english-academy2.jpg" alt="شعار الأكاديمية" loading="lazy"/>
+        <span class="fw-bold">منصة المستقبل</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="فتح القائمة">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">الصفحة الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="price.html">العروض</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن</a></li>
+          <li class="nav-item"><a class="nav-link" href="mnhg.html">المنهج</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">تواصل</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="privat.html">حسابي</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control ms-2" type="search" placeholder="ابحث" aria-label="Search">
+          <a class="btn btn-light ms-2" href="contact.html">تسجيل دخول</a>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">أكاديمية اللغة</a>
+    </div>
+  </nav>
+
+  <header class="py-5 text-center">
+    <div class="container">
+      <h1 class="fw-bold">اختر الخطة المناسبة لك</h1>
+      <p class="text-muted mb-0">جميع الخطط تشمل دروسًا مباشرة، واجبات، ودعمًا عبر واتساب.</p>
+    </div>
+  </header>
+
+  <section class="pb-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <!-- Basic -->
+        <div class="col-md-4">
+          <div class="price-card h-100 p-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h3 class="h5 mb-0">أساسي</h3>
+              <span class="feature-icon"><i class="fa fa-leaf"></i></span>
+            </div>
+            <div class="display-6 fw-bold mb-2">99 <small class="fs-6">ر.س / شهر</small></div>
+            <p class="text-muted">مناسب للمبتدئين وجلسات التعارف.</p>
+            <ul class="list-unstyled small mb-4">
+              <li class="mb-2"><i class="fa fa-check text-success ms-2"></i> 4 حصص مباشرة</li>
+              <li class="mb-2"><i class="fa fa-check text-success ms-2"></i> مواد تدريبية أساسية</li>
+              <li class="mb-0"><i class="fa fa-minus text-muted ms-2"></i> دعم محدود</li>
+            </ul>
+            <a href="auth.html" class="btn btn-outline-primary w-100">جرّب الآن</a>
+          </div>
+        </div>
+        <!-- Plus -->
+        <div class="col-md-4">
+          <div class="price-card popular h-100 p-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h3 class="h5 mb-0">بلَس</h3>
+              <span class="feature-icon"><i class="fa fa-star"></i></span>
+            </div>
+            <div class="display-6 fw-bold mb-2">199 <small class="fs-6">ر.س / شهر</small></div>
+            <p class="text-muted">الأفضل لمعظم المتعلمين.</p>
+            <ul class="list-unstyled small mb-4">
+              <li class="mb-2"><i class="fa fa-check text-success ms-2"></i> 8 حصص مباشرة</li>
+              <li class="mb-2"><i class="fa fa-check text-success ms-2"></i> بنك تمارين وتتبّع تقدم</li>
+              <li class="mb-0"><i class="fa fa-check text-success ms-2"></i> دعم عبر واتساب</li>
+            </ul>
+            <a href="auth.html" class="btn btn-primary w-100">ابدأ بالخطة الأشهر</a>
+          </div>
+        </div>
+        <!-- Pro -->
+        <div class="col-md-4">
+          <div class="price-card h-100 p-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <h3 class="h5 mb-0">برو</h3>
+              <span class="feature-icon"><i class="fa fa-rocket"></i></span>
+            </div>
+            <div class="display-6 fw-bold mb-2">349 <small class="fs-6">ر.س / شهر</small></div>
+            <p class="text-muted">مكثف يشمل تدريب مقابلات وأهداف مهنية.</p>
+            <ul class="list-unstyled small mb-4">
+              <li class="mb-2"><i class="fa fa-check text-success ms-2"></i> 16 حصة مباشرة</li>
+              <li class="mb-2"><i class="fa fa-check text-success ms-2"></i> جلسات خاصة 1:1</li>
+              <li class="mb-0"><i class="fa fa-check text-success ms-2"></i> متابعة أسبوعية</li>
+            </ul>
+            <a href="auth.html" class="btn btn-outline-primary w-100">انطلق مع برو</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-5">
+    <div class="container">
+      <div class="compare p-3 p-md-4">
+        <h2 class="h4 fw-bold mb-3">مقارنة تفصيلية</h2>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">الميزة</th>
+                <th scope="col">أساسي</th>
+                <th scope="col">بلَس</th>
+                <th scope="col">برو</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>عدد الحصص/شهر</td>
+                <td>4</td>
+                <td>8</td>
+                <td>16</td>
+              </tr>
+              <tr>
+                <td>جلسات خاصة 1:1</td>
+                <td><i class="fa fa-minus text-muted"></i></td>
+                <td><i class="fa fa-check text-success"></i></td>
+                <td><i class="fa fa-check text-success"></i></td>
+              </tr>
+              <tr>
+                <td>تتبّع تقدم</td>
+                <td><i class="fa fa-minus text-muted"></i></td>
+                <td><i class="fa fa-check text-success"></i></td>
+                <td><i class="fa fa-check text-success"></i></td>
+              </tr>
+              <tr>
+                <td>دعم عبر واتساب</td>
+                <td>محدود</td>
+                <td>قياسي</td>
+                <td>ممتاز</td>
+              </tr>
+              <tr>
+                <td>تجربة مجانية</td>
+                <td colspan="3">جلسة تعريفية قصيرة لجميع الخطط</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <a href="contact.html" class="btn btn-outline-secondary"><i class="fa fa-question ms-2"></i> اسأل عن التفاصيل</a>
+          <a href="auth.html" class="btn btn-primary">سجّل الآن</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- FOOTER -->
+  <footer class="footer pt-5 pb-4">
+    <div class="container text-center text-md-start">
+      <div class="row gy-4">
+        <div class="col-md-3 col-lg-3 col-xl-3">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">عن الأكاديمية</h5>
+          <p>نقدّم دورات لغة إنجليزية عالية الجودة مع معلمين معتمدين لنمو مهاراتك في المحادثة والكتابة والفهم.</p>
+        </div>
+        <div class="col-md-2 col-lg-2 col-xl-2">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">الدورات</h5>
+          <p class="mb-2"><a href="#">مبتدئين</a></p>
+          <p class="mb-2"><a href="#">متوسط</a></p>
+          <p class="mb-2"><a href="#">متقدم</a></p>
+          <p class="mb-0"><a href="#">محادثة</a></p>
+        </div>
+        <div class="col-md-3 col-lg-2 col-xl-2">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">روابط سريعة</h5>
+          <p class="mb-2"><a href="#home">الصفحة الرئيسية</a></p>
+          <p class="mb-2"><a href="teachers.html">المعلمين</a></p>
+          <p class="mb-2"><a href="about.html">عنّا</a></p>
+          <p class="mb-0"><a href="#contact">تواصل معنا</a></p>
+        </div>
+        <div class="col-md-4 col-lg-3 col-xl-3">
+          <h5 class="text-uppercase mb-3 fw-bold text-warning">تواصل معنا</h5>
+          <p class="mb-2"><i class="fa fa-home ms-2" aria-hidden="true"></i> الرياض، المملكة العربية السعودية</p>
+          <p class="mb-2"><i class="fa fa-envelope ms-2" aria-hidden="true"></i> <a href="mailto:info@academy.com">info@academy.com</a></p>
+          <p class="mb-2"><i class="fa fa-phone ms-2" aria-hidden="true"></i> <a href="tel:+966555123456">+966 555 123456</a></p>
+          <p class="mb-0"><i class="fa fa-print ms-2" aria-hidden="true"></i> +966 555 654321</p>
+        </div>
+      </div>
+      <hr class="my-4 divider" />
+      <div class="row align-items-center">
+        <div class="col-md-7 col-lg-8 mb-3 mb-md-0">
+          <p class="mb-0">© 2025 جميع الحقوق محفوظة | <strong class="text-warning">أكاديمية اللغة</strong></p>
+        </div>
+        <div class="col-md-5 col-lg-4">
+          <div class="social d-flex gap-3 justify-content-center justify-content-md-end">
+            <a href="#" aria-label="Facebook"><i class="fa fa-facebook-official fa-2x"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa fa-instagram fa-2x"></i></a>
+            <a href="https://wa.me/491629154830" aria-label="WhatsApp"><i class="fa fa-whatsapp fa-2x"></i></a>
+            <a href="#" aria-label="Snapchat"><i class="fa fa-snapchat fa-2x"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
